@@ -1,4 +1,4 @@
-use soroban_sdk::{contracttype, Address, String, Vec};
+use soroban_sdk::{contracttype, Address, String, Vec ,BytesN};
 
 #[contracttype]
 #[derive(Clone, PartialEq, Eq)]
@@ -13,6 +13,7 @@ pub struct Escrow {
     pub flags: Flags,
     pub trustline: Trustline,
     pub receiver_memo: u32,
+    pub cross_chain_receiver: CrossChainReceiverOption,
 }
 
 #[contracttype]
@@ -22,6 +23,20 @@ pub struct Milestone {
     pub status: String,
     pub evidence: String,
     pub approved: bool,
+}
+
+#[contracttype]
+#[derive(Clone, PartialEq, Eq)]
+pub enum CrossChainReceiverOption {
+    None,
+    Some(CrossChainReceiver),
+}
+
+#[contracttype]
+#[derive(Clone, PartialEq, Eq)]
+pub struct CrossChainReceiver {
+    pub destination_domain: u32,
+    pub recipient: BytesN<32>,
 }
 
 #[contracttype]
